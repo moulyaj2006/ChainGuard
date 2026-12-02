@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChainGuard — Database Consistency & Integrity Monitoring System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="enterprise-theme">
+
+    <div class="app-layout">
+
+        <!-- ===================================================================
+             1. SIDEBAR NAVIGATION
+             =================================================================== -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <div class="logo-mark">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div class="brand-info">
+                        <span class="brand-title">ChainGuard</span>
+                        <span class="brand-tag">Database Consistency Monitoring System</span>
+                    </div>
+                </div>
+                <button class="mobile-close-btn" id="mobile-sidebar-close" aria-label="Close Sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <div class="sidebar-menu-wrapper">
+                <div class="menu-section-label">Operations & Monitoring</div>
+                <nav class="sidebar-nav" aria-label="Platform Navigation">
+                    <button class="nav-item active" data-view="view-dashboard">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                        </span>
+                        <span class="nav-label">Dashboard</span>
+                    </button>
+
+                    <button class="nav-item" data-view="view-connections">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </span>
+                        <span class="nav-label">Database Connections</span>
+                        <span class="nav-badge-pill" id="sidebar-db-count">3</span>
+                    </button>
+
+                    <button class="nav-item" data-view="view-consistency">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                        </span>
+                        <span class="nav-label">Consistency Monitor</span>
+                    </button>
+
+                    <button class="nav-item" data-view="view-quality">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <span class="nav-label">Data Quality Checker</span>
+                    </button>
+
+                    <button class="nav-item" data-view="view-reports">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        </span>
+                        <span class="nav-label">Audit History & Reports</span>
+                    </button>
+                </nav>
+
+                <div class="menu-section-label mt-3">Governance & Diagnostics</div>
+                <nav class="sidebar-nav" aria-label="Extended Monitoring Navigation">
+                    <button class="nav-item" data-view="view-advanced-reports">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+                        </span>
+                        <span class="nav-label">Advanced Reports</span>
+                    </button>
+
+                    <button class="nav-item" data-view="view-schema-tracker">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+                        </span>
+                        <span class="nav-label">Schema Tracker</span>
+                    </button>
+
+                    <button class="nav-item" data-view="view-backup-restore">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        </span>
+                        <span class="nav-label">Backup & Restore</span>
+                    </button>
+
+                    <button class="nav-item" data-view="view-alerts">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </span>
+                        <span class="nav-label">Smart Alert Center</span>
+                        <span class="nav-badge-pill badge-alert-pill" id="sidebar-alert-count">0</span>
+                    </button>
+
+                    <button class="nav-item" data-view="view-performance">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </span>
+                        <span class="nav-label">Query Performance</span>
+                    </button>
+
+                    <button class="nav-item" data-view="view-dependencies">
+                        <span class="nav-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><line x1="12" y1="13" x2="12" y2="15"/></svg>
+                        </span>
+                        <span class="nav-label">Dependency Mapper</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- SIDEBAR FOOTER: System Status & Collapsible Demo Tools -->
+            <div class="sidebar-footer">
+                <div class="system-health-card">
+                    <div class="health-header">
+                        <span class="status-indicator-dot online"></span>
+                        <span class="health-title" id="sidebar-engine-name">Port 5001 Active</span>
+                    </div>
+                    <div class="health-meta" id="sidebar-engine-desc">Multi-Database Connected</div>
+                </div>
+
+                <details class="demo-tools-collapse" id="demo-tools-accordion">
+                    <summary class="demo-tools-summary">
+                        <span class="demo-tools-summary-title">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            Demo Tools
+                        </span>
+                        <svg class="demo-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="demo-tools-body">
+                        <button class="btn btn-xs btn-outline-secondary w-100 mb-2" id="sidebar-btn-simulate-drift" title="Introduces live balance drift and an un-replicated transaction into Primary database">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            Simulate Live Drift
+                        </button>
+                        <button class="btn btn-xs btn-outline-secondary w-100" id="sidebar-btn-reset-demo" title="Resets Bank Primary, Replica, and Transactions databases to initial state">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+                            Reset Demo Databases
+                        </button>
+                    </div>
+                </details>
+            </div>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <!-- ===================================================================
+             2. TOP NAVIGATION BAR
+             =================================================================== -->
+        <div class="app-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-toggle-btn" id="mobile-sidebar-toggle" aria-label="Open Sidebar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="breadcrumb-trail">
+                        <span class="breadcrumb-root">ChainGuard</span>
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb-current" id="topbar-current-page">Dashboard</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="db-status-pill" id="topbar-db-badge">
+                        <span class="status-indicator-dot online"></span>
+                        <span class="db-status-label" id="topbar-db-label">3 Databases Connected</span>
+                    </div>
+                    <div class="user-profile-badge">
+                        <div class="avatar-circle">CG</div>
+                        <div class="user-details">
+                            <span class="user-name">Database Admin</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ===================================================================
+                 3. MAIN CONTENT VIEWS
+                 =================================================================== -->
+            <main class="content-viewport">
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 1: DASHBOARD
+                     --------------------------------------------------------------- -->
+                <section class="page-view active" id="view-dashboard">
+                    <div class="dashboard-hero">
+                        <div class="hero-content">
+                            <div class="hero-badge">
+                                <span class="status-indicator-dot online" style="width:6px;height:6px;"></span>
+                                Continuous Database Integrity Engine
+                            </div>
+                            <h2>Database Integrity & Consistency Command Center</h2>
+                            <p>Automated consistency monitoring for distributed primary–replica systems and ingestion pipelines. Detect replication drift, inspect transactional data quality, and review suggested remediation queries.</p>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn btn-light-glow" id="dash-btn-run-consistency">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                                Run Consistency Monitor
+                            </button>
+                            <button class="btn btn-outline-white" id="dash-btn-run-quality">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                Audit Data Quality
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Clean 5 KPI Cards -->
+                    <div class="kpi-grid">
+                        <!-- 1. Health Score -->
+                        <div class="kpi-card card-score">
+                            <div class="kpi-header">
+                                <span class="kpi-label">System Health Score</span>
+                                <span class="badge-status-pill badge-success" id="dash-score-badge">--%</span>
+                            </div>
+                            <div class="score-chart-wrapper">
+                                <div class="donut-chart-box">
+                                    <svg viewBox="0 0 36 36" class="circular-chart">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle-progress" id="dash-donut-progress" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    </svg>
+                                    <div class="donut-center-text">
+                                        <span class="donut-number" id="dash-score-value">--%</span>
+                                        <span class="donut-caption">Integrity</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kpi-footer-note" id="dash-score-subtext">Overall database consistency across records</div>
+                        </div>
+
+                        <!-- 2. Connected Databases -->
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Connected Databases</span>
+                                <div class="kpi-icon-pill icon-indigo">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-value-block">
+                                <span class="kpi-number" id="dash-kpi-conn-count">3</span>
+                                <span class="kpi-subtext" id="dash-kpi-tables-monitored">Configured Nodes</span>
+                            </div>
+                            <div class="kpi-footer-note">Reusable active database targets</div>
+                        </div>
+
+                        <!-- 3. Consistency Checks Run -->
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Consistency Checks</span>
+                                <div class="kpi-icon-pill icon-indigo">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-value-block">
+                                <span class="kpi-number" id="dash-kpi-total-audits">0</span>
+                                <span class="kpi-subtext">Audits Executed</span>
+                            </div>
+                            <div class="kpi-footer-note">Historical monitoring runs</div>
+                        </div>
+
+                        <!-- 4. Detected Discrepancies -->
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Discrepancies</span>
+                                <div class="kpi-icon-pill icon-rose">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-value-block">
+                                <span class="kpi-number text-danger" id="dash-kpi-discrepancies">0</span>
+                                <span class="kpi-subtext">Replication Drift Items</span>
+                            </div>
+                            <div class="kpi-footer-note">Missing, extra, or mismatched rows</div>
+                        </div>
+
+                        <!-- 5. Data Quality Issues -->
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Quality Issues</span>
+                                <div class="kpi-icon-pill icon-amber">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-value-block">
+                                <span class="kpi-number text-warning" id="dash-kpi-quality-issues">0</span>
+                                <span class="kpi-subtext">Quality Violations</span>
+                            </div>
+                            <div class="kpi-footer-note">NULLs, invalid emails, negative bounds</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Monitoring Activity Table -->
+                    <div class="dashboard-section mt-4">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Recent Monitoring Activity</h3>
+                                <p class="section-subtitle">Real-time audit records across monitored databases</p>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary" id="dash-btn-view-all-history">View All Reports &rarr;</button>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-dash-recent">
+                                <thead>
+                                    <tr>
+                                        <th>Audit ID</th>
+                                        <th>Date & Time</th>
+                                        <th>Scope / Target</th>
+                                        <th>Type</th>
+                                        <th>Records Inspected</th>
+                                        <th>Integrity Score</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4 text-muted">No recent audits found. Run a consistency check or data quality audit.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 2: DATABASE CONNECTIONS
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-connections">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Database Connections</h2>
+                            <p class="view-subtitle">Manage, test, and introspect database nodes (SQLite and MySQL supported)</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-outline-secondary" id="btn-refresh-connections">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                                Refresh
+                            </button>
+                            <button class="btn btn-primary" id="btn-open-add-conn-modal">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add New Connection
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Connection Cards Grid -->
+                    <div class="connections-grid" id="connections-cards-grid">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Schema & Table Explorer for Selected Connection -->
+                    <div class="dashboard-section mt-4">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title" id="schema-inspector-title">Database Table Catalog</h3>
+                                <p class="section-subtitle">Click "Inspect Tables" on any connection card above to explore its structure</p>
+                            </div>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-connection-catalog">
+                                <thead>
+                                    <tr>
+                                        <th>Table Name</th>
+                                        <th>Row Count</th>
+                                        <th>Columns / Primary Key</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" class="text-center py-4 text-muted">Select a database connection above to inspect its tables.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 3: CONSISTENCY MONITOR (Main Feature)
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-consistency">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Consistency Monitoring</h2>
+                            <p class="view-subtitle">Select any source and target database to detect missing, extra, mismatched, and duplicate records</p>
+                        </div>
+                    </div>
+
+                    <!-- Setup Control Panel -->
+                    <div class="control-panel-card">
+                        <div class="control-panel-grid">
+                            <div class="form-group">
+                                <label for="consistency-source-db">Source Database (Primary)</label>
+                                <select class="form-control" id="consistency-source-db">
+                                    <option value="">Select source database...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="consistency-target-db">Target Database (Replica)</label>
+                                <select class="form-control" id="consistency-target-db">
+                                    <option value="">Select target database...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="consistency-table">Table to Compare</label>
+                                <select class="form-control" id="consistency-table">
+                                    <option value="">Select table...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="consistency-pk">Primary Key</label>
+                                <select class="form-control" id="consistency-pk">
+                                    <option value="">Auto-detected</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <button class="btn btn-primary w-100" id="btn-run-consistency-check">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                                    Run Consistency Check
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consistency Metrics Summary Bar (Shown after check) -->
+                    <div class="consistency-summary-bar d-none" id="consistency-metrics-bar">
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Consistency Score</span>
+                            <span class="stat-val text-primary" id="cm-score">--%</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Total Records</span>
+                            <span class="stat-val" id="cm-total">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Matching</span>
+                            <span class="stat-val text-success" id="cm-matching">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Missing in Target</span>
+                            <span class="stat-val text-danger" id="cm-missing">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Extra in Target</span>
+                            <span class="stat-val text-warning" id="cm-extra">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Value Mismatches</span>
+                            <span class="stat-val text-purple" id="cm-mismatches">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Duplicates</span>
+                            <span class="stat-val text-danger" id="cm-duplicates">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Results Table -->
+                    <div class="dashboard-section mt-4">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Detected Consistency Discrepancies</h3>
+                                <p class="section-subtitle">Granular comparison between source and target database records</p>
+                            </div>
+                            <div class="action-buttons-group">
+                                <button class="btn btn-sm btn-outline-primary" id="btn-export-consistency-csv">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    Download CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-consistency-findings">
+                                <thead>
+                                    <tr>
+                                        <th>Record ID</th>
+                                        <th>Discrepancy Category</th>
+                                        <th>Summary / Mismatched Field</th>
+                                        <th>Source Value (Primary)</th>
+                                        <th>Target Value (Replica)</th>
+                                        <th>Severity</th>
+                                        <th>Smart Resolution</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="7" class="text-center py-5 text-muted">
+                                            Select a source database, target database, and table above, then click <strong>Run Consistency Check</strong>.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 4: DATA QUALITY CHECKER
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-quality">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Data Quality Checker</h2>
+                            <p class="view-subtitle">Audit individual databases for NULL values, duplicates, invalid emails, negative balances, and missing fields</p>
+                        </div>
+                    </div>
+
+                    <!-- Quality Audit Control Panel -->
+                    <div class="control-panel-card">
+                        <div class="control-panel-grid" style="grid-template-columns: 2fr 2fr 2fr 1.8fr;">
+                            <div class="form-group">
+                                <label for="quality-target-db">Target Database</label>
+                                <select class="form-control" id="quality-target-db">
+                                    <option value="">Select database to audit...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="quality-table">Table to Inspect</label>
+                                <select class="form-control" id="quality-table">
+                                    <option value="">Select table...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="quality-pk">Primary Identifier</label>
+                                <select class="form-control" id="quality-pk">
+                                    <option value="">Auto-detected</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <button class="btn btn-primary w-100" id="btn-run-quality-check">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                    Audit Quality
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quality Score Summary Bar -->
+                    <div class="consistency-summary-bar d-none" id="quality-metrics-bar">
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Data Quality Score</span>
+                            <span class="stat-val text-primary" id="qm-score">--%</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Records Scanned</span>
+                            <span class="stat-val" id="qm-total">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Total Issues</span>
+                            <span class="stat-val text-danger" id="qm-issues">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">NULL Values</span>
+                            <span class="stat-val text-amber" id="qm-nulls">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Duplicate Keys</span>
+                            <span class="stat-val text-danger" id="qm-dups">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Invalid Emails</span>
+                            <span class="stat-val text-amber" id="qm-emails">0</span>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span class="stat-lbl">Range Violations</span>
+                            <span class="stat-val text-danger" id="qm-ranges">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Quality Issues Table -->
+                    <div class="dashboard-section mt-4">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Data Quality Findings</h3>
+                                <p class="section-subtitle">Identified integrity violations with rule-based explanations</p>
+                            </div>
+                        </div>
+
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-quality-findings">
+                                <thead>
+                                    <tr>
+                                        <th>Record ID</th>
+                                        <th>Column</th>
+                                        <th>Issue Category</th>
+                                        <th>Stored Value</th>
+                                        <th>Violation Reason</th>
+                                        <th>Severity</th>
+                                        <th>Smart Resolution</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="7" class="text-center py-5 text-muted">
+                                            Select a database and table above, then click <strong>Audit Quality</strong>.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 5: AUDIT HISTORY & REPORTS
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-reports">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Audit History & Reports</h2>
+                            <p class="view-subtitle">Review historical monitoring runs, download CSV exports, or generate printable PDF audit reports</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-outline-primary" id="btn-export-latest-csv">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Download Latest CSV
+                            </button>
+                            <button class="btn btn-primary" id="btn-print-latest-pdf">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                                Print / Save as PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Filter Row -->
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div class="search-filter-wrapper">
+                                <svg class="search-icon-inside" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" class="search-filter-input" id="input-audit-search" placeholder="Search audits by name, table, or ID...">
+                            </div>
+                        </div>
+
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-audit-history">
+                                <thead>
+                                    <tr>
+                                        <th>Audit ID</th>
+                                        <th>Date & Time</th>
+                                        <th>Scope / Name</th>
+                                        <th>Type</th>
+                                        <th>Records Checked</th>
+                                        <th>Matches</th>
+                                        <th>Discrepancies</th>
+                                        <th>Integrity Score</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 6: ADVANCED REPORT GENERATOR
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-advanced-reports">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Advanced Report Generator</h2>
+                            <p class="view-subtitle">Filter consistency and data quality reports, inspect granular issues, and export formatted PDF or CSV files</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-outline-secondary btn-back-dashboard">&larr; Dashboard</button>
+                            <button class="btn btn-outline-primary" id="adv-rep-download-csv">Download Filtered CSV</button>
+                            <button class="btn btn-primary" id="adv-rep-download-pdf">Download Filtered PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="control-panel-card">
+                        <div class="control-panel-grid" style="grid-template-columns: 1.5fr 1.8fr 1.3fr 1.3fr auto auto;">
+                            <div class="form-group">
+                                <label for="adv-rep-type">Report Type</label>
+                                <select class="form-control" id="adv-rep-type">
+                                    <option value="all">All Reports</option>
+                                    <option value="consistency">Consistency Monitoring</option>
+                                    <option value="data_quality">Data Quality Reports</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="adv-rep-db">Database Filter</label>
+                                <select class="form-control" id="adv-rep-db">
+                                    <option value="all">All Databases</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="adv-rep-date-from">Date From</label>
+                                <input type="date" class="form-control" id="adv-rep-date-from">
+                            </div>
+                            <div class="form-group">
+                                <label for="adv-rep-date-to">Date To</label>
+                                <input type="date" class="form-control" id="adv-rep-date-to">
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" id="adv-rep-apply-filters">Apply Filters</button>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-outline-secondary" id="adv-rep-reset-filters">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consistency-summary-bar" id="adv-rep-summary-bar">
+                        <div class="summary-stat-box"><span class="stat-lbl">Total Reports</span><span class="stat-val" id="adv-kpi-total">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Consistency</span><span class="stat-val text-primary" id="adv-kpi-consistency">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Data Quality</span><span class="stat-val text-purple" id="adv-kpi-quality">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Average Score</span><span class="stat-val text-success" id="adv-kpi-avg-score">--%</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Records Checked</span><span class="stat-val" id="adv-kpi-records">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Total Issues</span><span class="stat-val text-danger" id="adv-kpi-issues">0</span></div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Monitoring & Quality Reports</h3>
+                                <p class="section-subtitle">Click Inspect on any report to view source/target details, metrics breakdown, and issue descriptions</p>
+                            </div>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-adv-reports">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Type</th>
+                                        <th>Source &rarr; Target Details</th>
+                                        <th>Checked</th>
+                                        <th>Match / Miss / Extra / Dup / Mismatch</th>
+                                        <th>Score</th>
+                                        <th>Status</th>
+                                        <th>Timestamp</th>
+                                        <th>Exports</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="9" class="text-center py-4 text-muted">Loading reports...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section d-none" id="adv-rep-detail-panel">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title" id="adv-detail-title">Report Details</h3>
+                                <p class="section-subtitle" id="adv-detail-subtitle">--</p>
+                            </div>
+                            <div class="action-buttons-group">
+                                <button class="btn btn-sm btn-outline-primary" id="adv-detail-csv-btn">Download CSV</button>
+                                <button class="btn btn-sm btn-primary" id="adv-detail-pdf-btn">Download PDF</button>
+                            </div>
+                        </div>
+                        <div class="consistency-summary-bar mb-3" id="adv-detail-metrics"></div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-adv-detail-issues">
+                                <thead>
+                                    <tr>
+                                        <th>Issue ID</th>
+                                        <th>Type</th>
+                                        <th>Severity</th>
+                                        <th>Table</th>
+                                        <th>Record</th>
+                                        <th>Description</th>
+                                        <th>Timestamp</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 7: SCHEMA EVOLUTION TRACKER
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-schema-tracker">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Schema Evolution Tracker</h2>
+                            <p class="view-subtitle">Read-only SQLite PRAGMA introspection to capture schema snapshots and detect table, column, type, and constraint changes</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-outline-secondary btn-back-dashboard">&larr; Dashboard</button>
+                        </div>
+                    </div>
+
+                    <div class="control-panel-card">
+                        <div class="control-panel-grid" style="grid-template-columns: 2fr 2fr auto auto;">
+                            <div class="form-group">
+                                <label for="schema-db-select">Target SQLite Database</label>
+                                <select class="form-control" id="schema-db-select">
+                                    <option value="">Select database...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="schema-snapshot-label">Snapshot Label (Optional)</label>
+                                <input type="text" class="form-control" id="schema-snapshot-label" placeholder="e.g. Pre-migration baseline">
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" id="btn-capture-snapshot">Capture Snapshot</button>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-outline-primary" id="btn-compare-live">Compare vs Live Schema</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Previous vs Current Schema Comparison</h3>
+                                <p class="section-subtitle" id="schema-compare-subtitle">Select snapshots to compare or click "Compare vs Live Schema"</p>
+                            </div>
+                            <div class="action-buttons-group">
+                                <select class="form-control form-control-sm" id="schema-prev-snap" style="width:auto;"></select>
+                                <span class="text-muted">vs</span>
+                                <select class="form-control form-control-sm" id="schema-curr-snap" style="width:auto;"></select>
+                                <button class="btn btn-sm btn-outline-primary" id="btn-compare-snapshots">Compare Pair</button>
+                            </div>
+                        </div>
+
+                        <div id="schema-diff-badges" class="mb-3 d-flex gap-2 flex-wrap"></div>
+
+                        <div class="schema-compare-grid">
+                            <div class="schema-pane">
+                                <div class="schema-pane-header" id="schema-prev-pane-title">Previous Schema</div>
+                                <div class="schema-pane-body" id="schema-prev-pane-body">
+                                    <div class="text-muted text-center py-4">No baseline snapshot selected yet.</div>
+                                </div>
+                            </div>
+                            <div class="schema-pane">
+                                <div class="schema-pane-header" id="schema-curr-pane-title">Current / Live Schema</div>
+                                <div class="schema-pane-body" id="schema-curr-pane-body">
+                                    <div class="text-muted text-center py-4">Select a database to inspect its live schema.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Detected Schema Changes Timeline</h3>
+                                <p class="section-subtitle">Recorded table additions/removals, column changes, data type shifts, and constraint modifications</p>
+                            </div>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-schema-changes">
+                                <thead>
+                                    <tr>
+                                        <th>Detected At</th>
+                                        <th>Change Type</th>
+                                        <th>Severity</th>
+                                        <th>Table</th>
+                                        <th>Column</th>
+                                        <th>Previous</th>
+                                        <th>Current</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="7" class="text-center py-4 text-muted">No schema changes recorded yet. Capture snapshots to track evolution.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Saved Schema Snapshots</h3>
+                                <p class="section-subtitle">Immutable schema baselines stored in ChainGuard</p>
+                            </div>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-schema-snapshots">
+                                <thead>
+                                    <tr>
+                                        <th>Snapshot ID</th>
+                                        <th>Database</th>
+                                        <th>Label</th>
+                                        <th>Tables</th>
+                                        <th>SHA-256 Hash</th>
+                                        <th>Captured At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="6" class="text-center py-4 text-muted">No snapshots captured yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 8: DATABASE BACKUP & RESTORE
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-backup-restore">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Database Backup & Restore</h2>
+                            <p class="view-subtitle">Create verified SQLite backups, validate integrity checksums, download backup files, and restore safely with pre-restore preservation</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-outline-secondary btn-back-dashboard">&larr; Dashboard</button>
+                        </div>
+                    </div>
+
+                    <div class="control-panel-card">
+                        <div class="control-panel-grid" style="grid-template-columns: 2fr 2.5fr auto;">
+                            <div class="form-group">
+                                <label for="backup-db-select">Select SQLite Database to Back Up</label>
+                                <select class="form-control" id="backup-db-select">
+                                    <option value="">Select database...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="backup-notes-input">Backup Notes (Optional)</label>
+                                <input type="text" class="form-control" id="backup-notes-input" placeholder="e.g. Before manual reconciliation">
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" id="btn-create-backup">Create Backup</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mb-4">
+                        <strong>Safety Policy:</strong> Backups use SQLite's online backup API and SHA-256 verification. Restoring a backup always validates file integrity first, automatically creates a <code>PRE_RESTORE</code> backup of the current database, and requires your explicit confirmation.
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Backup History & Recovery Points</h3>
+                                <p class="section-subtitle">Download, validate, or restore any verified database snapshot</p>
+                            </div>
+                            <button class="btn btn-sm btn-outline-secondary" id="btn-refresh-backups">Refresh</button>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-backup-history">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Database</th>
+                                        <th>Backup Filename</th>
+                                        <th>Type</th>
+                                        <th>Size</th>
+                                        <th>Status</th>
+                                        <th>Date & Time</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="8" class="text-center py-4 text-muted">No backups created yet. Select a database above and click Create Backup.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 9: SMART ALERT CENTER
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-alerts">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Smart Alert Center</h2>
+                            <p class="view-subtitle">Real-time operational alerts for connection failures, consistency drift, data quality anomalies, schema evolution, and backup failures</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-outline-secondary btn-back-dashboard">&larr; Dashboard</button>
+                            <button class="btn btn-outline-primary" id="btn-mark-all-alerts-read">Mark All Read</button>
+                            <button class="btn btn-primary" id="btn-refresh-alerts">Refresh</button>
+                        </div>
+                    </div>
+
+                    <div class="consistency-summary-bar" id="alerts-summary-bar">
+                        <div class="summary-stat-box"><span class="stat-lbl">Unread</span><span class="stat-val text-primary" id="al-kpi-unread">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Critical Active</span><span class="stat-val text-danger" id="al-kpi-critical">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Warning Active</span><span class="stat-val text-warning" id="al-kpi-warning">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Information</span><span class="stat-val text-purple" id="al-kpi-info">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Resolved</span><span class="stat-val text-success" id="al-kpi-resolved">0</span></div>
+                    </div>
+
+                    <div class="control-panel-card">
+                        <div class="control-panel-grid" style="grid-template-columns: 1fr 1.5fr 1fr 1fr auto;">
+                            <div class="form-group">
+                                <label for="alert-filter-severity">Severity</label>
+                                <select class="form-control" id="alert-filter-severity">
+                                    <option value="ALL">All Severities</option>
+                                    <option value="CRITICAL">Critical</option>
+                                    <option value="WARNING">Warning</option>
+                                    <option value="INFO">Information</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="alert-filter-type">Alert Type</label>
+                                <select class="form-control" id="alert-filter-type">
+                                    <option value="ALL">All Alert Types</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="alert-filter-status">Resolution Status</label>
+                                <select class="form-control" id="alert-filter-status">
+                                    <option value="ALL">All Statuses</option>
+                                    <option value="UNRESOLVED">Unresolved</option>
+                                    <option value="REVIEWED">Read / Reviewed</option>
+                                    <option value="RESOLVED">Resolved</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="alert-filter-read">Read State</label>
+                                <select class="form-control" id="alert-filter-read">
+                                    <option value="ALL">All</option>
+                                    <option value="UNREAD">Unread Only</option>
+                                    <option value="READ">Read Only</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" id="btn-apply-alert-filters">Filter</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Alert History</h3>
+                                <p class="section-subtitle">Persistent alerts stored in ChainGuard</p>
+                            </div>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-smart-alerts">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Severity</th>
+                                        <th>Alert Type</th>
+                                        <th>Title & Description</th>
+                                        <th>Source</th>
+                                        <th>Status</th>
+                                        <th>Timestamp</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="8" class="text-center py-4 text-muted">Loading alerts...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 10: QUERY PERFORMANCE MONITOR
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-performance">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Query Performance Monitor</h2>
+                            <p class="view-subtitle">Monitor SQL query execution latency, configure slow-query thresholds, inspect SQLite file sizes, and benchmark safe read-only queries</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-outline-secondary btn-back-dashboard">&larr; Dashboard</button>
+                            <button class="btn btn-primary" id="btn-refresh-perf">Refresh Metrics</button>
+                        </div>
+                    </div>
+
+                    <div class="consistency-summary-bar" id="perf-summary-bar">
+                        <div class="summary-stat-box"><span class="stat-lbl">Queries Logged</span><span class="stat-val" id="perf-kpi-total">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Avg Latency</span><span class="stat-val text-primary" id="perf-kpi-avg">0 ms</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Slow Queries</span><span class="stat-val text-danger" id="perf-kpi-slow">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Max Latency</span><span class="stat-val text-warning" id="perf-kpi-max">0 ms</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Total DB Storage</span><span class="stat-val text-success" id="perf-kpi-storage">0 KB</span></div>
+                    </div>
+
+                    <div class="control-panel-card">
+                        <div class="control-panel-grid" style="grid-template-columns: 1.4fr auto 1.6fr 1fr auto;">
+                            <div class="form-group">
+                                <label for="perf-threshold-input">Slow Query Threshold (ms)</label>
+                                <input type="number" step="0.5" min="0.1" class="form-control" id="perf-threshold-input" value="50">
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-outline-primary" id="btn-save-perf-threshold">Save Threshold</button>
+                            </div>
+                            <div class="form-group">
+                                <label for="perf-filter-db">Filter by Database</label>
+                                <select class="form-control" id="perf-filter-db">
+                                    <option value="all">All Databases</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="perf-filter-slow">Query Speed</label>
+                                <select class="form-control" id="perf-filter-slow">
+                                    <option value="false">All Queries</option>
+                                    <option value="true">Slow Queries Only</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" id="btn-apply-perf-filters">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perf-charts-grid mb-4">
+                        <div class="dashboard-section mb-0">
+                            <h3 class="section-title">Recent Query Execution Latency (ms)</h3>
+                            <p class="section-subtitle mb-3">Dashed line indicates configured slow-query threshold</p>
+                            <div id="perf-timeline-chart" class="chart-box"></div>
+                        </div>
+                        <div class="dashboard-section mb-0">
+                            <h3 class="section-title">Average & Peak Latency by Database</h3>
+                            <p class="section-subtitle mb-3">Execution performance across monitored nodes</p>
+                            <div id="perf-db-chart" class="chart-box"></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Database File Sizes & Storage</h3>
+                                <p class="section-subtitle">Disk usage and page allocation for registered SQLite databases</p>
+                            </div>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-perf-db-sizes">
+                                <thead>
+                                    <tr>
+                                        <th>Database</th>
+                                        <th>Role</th>
+                                        <th>Tables</th>
+                                        <th>Pages (Page Size)</th>
+                                        <th>File Size (KB)</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Safe Read-Only Query Benchmarker</h3>
+                                <p class="section-subtitle">Measure execution time for read-only <code>SELECT</code>, <code>EXPLAIN</code>, or <code>PRAGMA</code> inspection queries (write/DDL queries are strictly blocked)</p>
+                            </div>
+                        </div>
+                        <div class="form-row mb-3" style="align-items:flex-end;">
+                            <div class="col-4">
+                                <label class="form-label font-weight-bold text-xs">Target Database</label>
+                                <select class="form-control" id="perf-runner-db"></select>
+                            </div>
+                            <div class="col-8 d-flex gap-2">
+                                <button class="btn btn-xs btn-outline-secondary perf-preset-btn" data-sql="SELECT * FROM customers LIMIT 25;">Sample: SELECT customers</button>
+                                <button class="btn btn-xs btn-outline-secondary perf-preset-btn" data-sql="SELECT a.account_id, c.full_name, a.balance FROM accounts a JOIN customers c ON a.customer_id = c.customer_id ORDER BY a.balance DESC;">Sample: JOIN accounts</button>
+                                <button class="btn btn-xs btn-outline-secondary perf-preset-btn" data-sql="PRAGMA table_info(accounts);">Sample: PRAGMA table_info</button>
+                            </div>
+                        </div>
+                        <textarea class="form-control font-monospace mb-2" id="perf-runner-sql" rows="3" placeholder="SELECT * FROM accounts LIMIT 10;">SELECT * FROM accounts LIMIT 10;</textarea>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-xs text-muted" id="perf-runner-meta">Read-only enforcement active</span>
+                            <button class="btn btn-primary" id="btn-run-safe-query">Execute & Measure</button>
+                        </div>
+                        <div class="d-none" id="perf-runner-result-box">
+                            <div class="data-table-container">
+                                <table class="enterprise-table" id="table-perf-runner-results">
+                                    <thead></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Query Execution History</h3>
+                                <p class="section-subtitle">Sanitized SQL operations with execution duration and slow-query flags</p>
+                            </div>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-perf-logs">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Database</th>
+                                        <th>Operation</th>
+                                        <th>Type</th>
+                                        <th>Query Preview (Sanitized)</th>
+                                        <th>Duration</th>
+                                        <th>Rows</th>
+                                        <th>Flag</th>
+                                        <th>Executed At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="9" class="text-center py-4 text-muted">No query telemetry recorded yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ---------------------------------------------------------------
+                     VIEW 11: DATABASE DEPENDENCY MAPPER
+                     --------------------------------------------------------------- -->
+                <section class="page-view" id="view-dependencies">
+                    <div class="page-header-row">
+                        <div>
+                            <h2 class="view-title">Database Dependency Mapper</h2>
+                            <p class="view-subtitle">Inspect SQLite primary keys, foreign keys, and verified relationships (1:1, 1:N, M:N) with an interactive schema diagram</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-outline-secondary btn-back-dashboard">&larr; Dashboard</button>
+                        </div>
+                    </div>
+
+                    <div class="control-panel-card">
+                        <div class="control-panel-grid" style="grid-template-columns: 2.5fr auto auto auto auto;">
+                            <div class="form-group">
+                                <label for="dep-db-select">Select Database to Map</label>
+                                <select class="form-control" id="dep-db-select">
+                                    <option value="">Select database...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" id="btn-map-dependencies">Generate Dependency Map</button>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-outline-secondary" id="btn-dep-zoom-out" title="Zoom Out">-</button>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-outline-secondary" id="btn-dep-zoom-reset" title="Reset Zoom">100%</button>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-outline-secondary" id="btn-dep-zoom-in" title="Zoom In">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consistency-summary-bar" id="dep-summary-bar">
+                        <div class="summary-stat-box"><span class="stat-lbl">Tables</span><span class="stat-val" id="dep-kpi-tables">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Foreign Keys</span><span class="stat-val text-primary" id="dep-kpi-fks">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">M:N Bridges</span><span class="stat-val text-purple" id="dep-kpi-m2m">0</span></div>
+                        <div class="summary-stat-box"><span class="stat-lbl">Standalone Tables</span><span class="stat-val text-warning" id="dep-kpi-standalone">0</span></div>
+                    </div>
+
+                    <div id="dep-no-fk-notice" class="alert alert-info mb-4 d-none"></div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Visual Entity-Relationship Diagram</h3>
+                                <p class="section-subtitle">Click any table node to highlight its primary keys, foreign keys, and connected relationships</p>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <span class="badge-status-pill badge-primary">PK = Primary Key</span>
+                                <span class="badge-status-pill badge-purple">FK = Foreign Key</span>
+                            </div>
+                        </div>
+                        <div class="erd-viewport" id="dep-diagram-viewport">
+                            <div class="erd-stage" id="dep-diagram-stage">
+                                <svg class="erd-svg-layer" id="dep-svg-edges"></svg>
+                                <div class="erd-nodes-layer" id="dep-nodes-layer">
+                                    <div class="text-muted text-center py-5">Select a database above to generate its relationship diagram.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <div class="section-header-row">
+                            <div>
+                                <h3 class="section-title">Verified Foreign-Key Relationships</h3>
+                                <p class="section-subtitle">Actual schema relationships extracted via <code>PRAGMA foreign_key_list</code> and <code>PRAGMA index_list</code></p>
+                            </div>
+                        </div>
+                        <div class="data-table-container">
+                            <table class="enterprise-table" id="table-dep-edges">
+                                <thead>
+                                    <tr>
+                                        <th>Child Table (FK)</th>
+                                        <th>Foreign Key Column</th>
+                                        <th>Cardinality</th>
+                                        <th>Parent Table (PK)</th>
+                                        <th>Referenced Column</th>
+                                        <th>Referential Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="6" class="text-center py-4 text-muted">No database mapped yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+
+    <!-- ===================================================================
+         4. INTERACTIVE MODALS
+         =================================================================== -->
+
+    <!-- SMART RESOLVER & EXPLAINER MODAL -->
+    <div class="modal-backdrop" id="modal-smart-resolver">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge-status-pill badge-danger" id="resolver-severity-badge">CRITICAL</span>
+                        <h4 class="modal-title" id="resolver-modal-title">Smart Anomaly Resolution</h4>
+                    </div>
+                    <button class="modal-close-btn" id="btn-close-resolver-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="diagnostic-box">
+                        <div class="diag-item">
+                            <div class="diag-label">What Happened?</div>
+                            <div class="diag-content" id="resolver-what-happened">--</div>
+                        </div>
+                        <div class="diag-item">
+                            <div class="diag-label">Why Might It Have Happened?</div>
+                            <div class="diag-content text-muted" id="resolver-why-happened">--</div>
+                        </div>
+                        <div class="diag-item">
+                            <div class="diag-label">Possible Impact</div>
+                            <div class="diag-content text-muted" id="resolver-impact">--</div>
+                        </div>
+                        <div class="diag-item">
+                            <div class="diag-label">Recommended Investigation</div>
+                            <div class="diag-content text-muted" id="resolver-correction">--</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label font-weight-bold">Suggested Remediation Query (Review Before Applying)</label>
+                            <span class="text-xs text-muted">Target DB: <code id="resolver-target-db-name">--</code></span>
+                        </div>
+                        <textarea class="form-control font-monospace" id="resolver-sql-code" rows="4"></textarea>
+                    </div>
+
+                    <div class="alert alert-info mt-3 py-2 text-xs">
+                        <strong>Safety Assurance:</strong> Queries are reviewed before execution. Executing a fix modifies the target replica to restore consistency and logs a permanent entry in the system audit history.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" id="btn-cancel-resolver">Cancel</button>
+                    <button class="btn btn-success" id="btn-apply-resolution">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        Apply Resolution
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD CONNECTION MODAL -->
+    <div class="modal-backdrop" id="modal-add-connection">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Add Database Connection</h4>
+                    <button class="modal-close-btn" id="btn-close-add-conn-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label for="add-conn-type">Database Engine</label>
+                        <select class="form-control" id="add-conn-type">
+                            <option value="sqlite">SQLite 3 (File-based)</option>
+                            <option value="mysql">MySQL 8.x</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="add-conn-name">Connection Name</label>
+                        <input type="text" class="form-control" id="add-conn-name" placeholder="e.g. Analytics Reporting Replica">
+                    </div>
+
+                    <div id="fields-sqlite">
+                        <div class="form-group mb-3">
+                            <label for="add-conn-filepath">Database File Path</label>
+                            <input type="text" class="form-control" id="add-conn-filepath" placeholder="D:\ChainGuard\my_database.db">
+                            <small class="text-muted">Enter absolute path to SQLite .db file</small>
+                        </div>
+                    </div>
+
+                    <div id="fields-mysql" class="d-none">
+                        <div class="form-row mb-3">
+                            <div class="col-8">
+                                <label for="add-conn-host">Host</label>
+                                <input type="text" class="form-control" id="add-conn-host" value="localhost">
+                            </div>
+                            <div class="col-4">
+                                <label for="add-conn-port">Port</label>
+                                <input type="number" class="form-control" id="add-conn-port" value="3306">
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="add-conn-dbname">Database Name</label>
+                            <input type="text" class="form-control" id="add-conn-dbname" placeholder="e.g. core_banking">
+                        </div>
+                        <div class="form-row mb-3">
+                            <div class="col-6">
+                                <label for="add-conn-user">Username</label>
+                                <input type="text" class="form-control" id="add-conn-user" value="root">
+                            </div>
+                            <div class="col-6">
+                                <label for="add-conn-pass">Password</label>
+                                <input type="password" class="form-control" id="add-conn-pass">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="connection-test-result d-none p-2 mt-2 rounded" id="add-conn-test-feedback"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" id="btn-test-new-conn">Test Connection</button>
+                    <button class="btn btn-primary" id="btn-save-new-conn">Save Connection</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESTORE CONFIRMATION MODAL -->
+    <div class="modal-backdrop" id="modal-confirm-restore">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Confirm Database Restore</h4>
+                    <button class="modal-close-btn" id="btn-close-restore-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger mb-3">
+                        <strong>Overwrite Warning:</strong> Restoring this backup will overwrite the target database file. ChainGuard will automatically create a <code>PRE_RESTORE</code> backup of the current database before replacing it.
+                    </div>
+                    <div class="diagnostic-box mb-3">
+                        <div class="diag-item">
+                            <div class="diag-label">Backup File</div>
+                            <div class="diag-content font-monospace" id="restore-modal-filename">--</div>
+                        </div>
+                        <div class="diag-item">
+                            <div class="diag-label">Target Database</div>
+                            <div class="diag-content" id="restore-modal-target">--</div>
+                        </div>
+                        <div class="diag-item">
+                            <div class="diag-label">Pre-Restore Integrity Check</div>
+                            <div class="diag-content" id="restore-modal-validation">Validating backup file...</div>
+                        </div>
+                    </div>
+                    <label class="d-flex align-items-center gap-2" style="cursor:pointer; font-weight:600;">
+                        <input type="checkbox" id="restore-confirm-checkbox">
+                        <span>I confirm that I want to overwrite the target database with this backup.</span>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" id="btn-cancel-restore">Cancel</button>
+                    <button class="btn btn-primary" id="btn-execute-restore" disabled>Confirm & Restore Database</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/modules_v4.js"></script>
+</body>
+</html>
